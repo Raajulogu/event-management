@@ -1,6 +1,41 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useState } from "react";
+import { SITE_CONFIG } from "@/data/site-config";
+
+export interface EnquiryFormState {
+  eventCategory: string;
+  eventName: string;
+  expectedDate: string;
+  eventLocation: string;
+  attendees: string;
+  supportTypes: string[];
+  eventObjectives: string;
+  additionalRequirements: string;
+  budgetRange: string;
+  contactName: string;
+  companyName: string;
+  phone: string;
+  email: string;
+  additionalMessage: string;
+}
+
+export const INITIAL_ENQUIRY_FORM: EnquiryFormState = {
+  eventCategory: "Corporate Events",
+  eventName: "",
+  expectedDate: "",
+  eventLocation: "Salem, Tamil Nadu",
+  attendees: "",
+  supportTypes: ["End-to-End Event Planning"],
+  eventObjectives: "",
+  additionalRequirements: "",
+  budgetRange: SITE_CONFIG.enquiry.budgetRanges[0],
+  contactName: "",
+  companyName: "",
+  phone: "",
+  email: "",
+  additionalMessage: "",
+};
 
 export interface EnquiryPreselectPayload {
   category?: string;
@@ -9,32 +44,39 @@ export interface EnquiryPreselectPayload {
 }
 
 interface EnquiryContextValue {
-  preselectedCategory: string | null;
-  preselectedSupport: string | null;
-  preselectedNote: string | null;
-  preselectNonce: number;
+  form: EnquiryFormState;
+  setForm: React.Dispatch<React.SetStateAction<EnquiryFormState>>;
+  step: number;
+  setStep: React.Dispatch<React.SetStateAction<number>>;
+  submittedDemo: boolean;
+  setSubmittedDemo: React.Dispatch<React.SetStateAction<boolean>>;
   jumpToEnquiry: (payload?: EnquiryPreselectPayload) => void;
 }
 
 const EnquiryContext = createContext<EnquiryContextValue | null>(null);
 
 export function EnquiryProvider({ children }: { children: React.ReactNode }) {
-  const [preselectedCategory, setPreselectedCategory] = useState<string | null>(null);
-  const [preselectedSupport, setPreselectedSupport] = useState<string | null>(null);
-  const [preselectedNote, setPreselectedNote] = useState<string | null>(null);
-  const [preselectNonce, setPreselectNonce] = useState(0);
+  const [form, setForm] = useState<EnquiryFormState>(INITIAL_ENQUIRY_FORM);
+  const [step, setStep] = useState(1);
+  const [submittedDemo, setSubmittedDemo] = useState(false);
 
   const jumpToEnquiry = useCallback((payload?: EnquiryPreselectPayload) => {
-    if (payload?.category) {
-      setPreselectedCategory(payload.category);
+    if (payload) {
+      setSubmittedDemo(false);
+      setStep(1);
+      setForm((prev) => ({
+        ...prev,
+        eventCategory: payload.category ?? prev.eventCategory,
+        supportTypes:
+          payload.supportOption && !prev.supportTypes.includes(payload.supportOption)
+            ? [...prev.supportTypes, payload.supportOption]
+            : prev.supportTypes,
+        additionalMessage:
+          payload.note && !prev.additionalMessage
+            ? payload.note
+            : prev.additionalMessage,
+      }));
     }
-    if (payload?.supportOption) {
-      setPreselectedSupport(payload.supportOption);
-    }
-    if (payload?.note) {
-      setPreselectedNote(payload.note);
-    }
-    setPreselectNonce((n) => n + 1);
 
     const el = document.getElementById("enquiry");
     if (el) {
@@ -45,10 +87,12 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   return (
     <EnquiryContext.Provider
       value={{
-        preselectedCategory,
-        preselectedSupport,
-        preselectedNote,
-        preselectNonce,
+        form,
+        setForm,
+        step,
+        setStep,
+        submittedDemo,
+        setSubmittedDemo,
         jumpToEnquiry,
       }}
     >

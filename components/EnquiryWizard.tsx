@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -13,44 +13,10 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { EDITORIAL_EASE, EditorialHeading, Reveal } from "@/components/ui/SectionPrimitives";
-import { useEnquiryContext } from "@/components/EnquiryContext";
-
-interface EnquiryFormState {
-  // Step 1
-  eventCategory: string;
-  eventName: string;
-  expectedDate: string;
-  eventLocation: string;
-  attendees: string;
-  // Step 2
-  supportTypes: string[];
-  eventObjectives: string;
-  additionalRequirements: string;
-  budgetRange: string;
-  // Step 3
-  contactName: string;
-  companyName: string;
-  phone: string;
-  email: string;
-  additionalMessage: string;
-}
-
-const INITIAL_FORM: EnquiryFormState = {
-  eventCategory: "Corporate Events",
-  eventName: "",
-  expectedDate: "",
-  eventLocation: "Salem, Tamil Nadu",
-  attendees: "",
-  supportTypes: ["End-to-End Event Planning"],
-  eventObjectives: "",
-  additionalRequirements: "",
-  budgetRange: SITE_CONFIG.enquiry.budgetRanges[0],
-  contactName: "",
-  companyName: "",
-  phone: "",
-  email: "",
-  additionalMessage: "",
-};
+import {
+  type EnquiryFormState,
+  useEnquiryContext,
+} from "@/components/EnquiryContext";
 
 const STEPS = [
   { id: 1, title: "Event Information" },
@@ -60,33 +26,11 @@ const STEPS = [
 ];
 
 export function EnquiryWizard() {
-  const { preselectedCategory, preselectedSupport, preselectedNote, preselectNonce } =
+  const { form, setForm, step, setStep, submittedDemo, setSubmittedDemo } =
     useEnquiryContext();
 
-  const [step, setStep] = useState(1);
-  const [form, setForm] = useState<EnquiryFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submittedDemo, setSubmittedDemo] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  // Sync context pre-selections into the form without losing already typed contact info
-  useEffect(() => {
-    if (preselectNonce === 0) return;
-    setSubmittedDemo(false);
-    setStep(1);
-    setForm((prev) => ({
-      ...prev,
-      eventCategory: preselectedCategory ?? prev.eventCategory,
-      supportTypes:
-        preselectedSupport && !prev.supportTypes.includes(preselectedSupport)
-          ? [...prev.supportTypes, preselectedSupport]
-          : prev.supportTypes,
-      additionalMessage:
-        preselectedNote && !prev.additionalMessage
-          ? preselectedNote
-          : prev.additionalMessage,
-    }));
-  }, [preselectNonce, preselectedCategory, preselectedSupport, preselectedNote]);
 
   const updateField = <K extends keyof EnquiryFormState>(
     key: K,
