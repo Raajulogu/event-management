@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #11100f;
+  --color-charcoal: #191816;
+  --color-charcoal-soft: #23211e;
+  --color-ivory: #f7f4ee;
+  --color-ivory-muted: #ede7dc;
+  --color-stone: #d8cfc0;
+  --color-bronze: #b8945e;
+  --color-bronze-light: #cfb180;
+  --color-bronze-dark: #8e6e3e;
+  --color-ink: #181614;
+  --color-ink-muted: #5c564e;
+  --color-ivory-ink: #f7f4ee;
+  --color-ivory-ink-muted: #b7afa3;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #11100f;
+    color: #f7f4ee;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #11100f;
+    color: #f7f4ee;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(184, 148, 94, 0.35);
+    color: #f7f4ee;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial hairline utilities */
+.hairline-dark {
+  border-color: rgba(247, 244, 238, 0.12);
+}
+
+.hairline-light {
+  border-color: rgba(24, 22, 20, 0.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #11100f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #332f2a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8945e;
 }
