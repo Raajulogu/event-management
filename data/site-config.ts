@@ -94,7 +94,7 @@ export const SITE_CONFIG = {
     secondaryCta: "Plan Your Event",
     image: "/images/hero-gala.jpg",
     imageAlt:
-      "Architectural corporate gala ballroom with warm ivory table linens, bronze candlesticks, and champagne gold stage lighting",
+      "Contemporary South Indian corporate gala ballroom with carved dark granite pillars, Burma teakwood coffered ceiling, ivory linen tables, brass uruli bowls, and jasmine floral runners",
   },
   about: {
     sectionLabel: "01 / Company Profile",
@@ -105,7 +105,7 @@ export const SITE_CONFIG = {
       "From early concept structuring to on-site floor coordination, our focus is disciplined planning, attentive vendor orchestration, and bespoke event environments tailored to the purpose of each occasion.",
     image: "/images/about-studio.jpg",
     imageAlt:
-      "Curated ivory table setting with sculptural florals, muted bronze flatware, and warm architectural side lighting",
+      "South Indian luxury event table detail featuring a hammered brass uruli bowl with lotus buds and mogra jasmine garlands, raw linen napkins, and brushed brass flatware against carved stone and teakwood",
     editableDetails: [
       { label: "Location", value: "Kannankurichi, Salem, Tamil Nadu", status: "Confirmed" },
       { label: "Founded / Heritage", value: "[Editable Placeholder — Founding Year]", status: "Placeholder" },
@@ -151,9 +151,9 @@ export const SITE_CONFIG = {
         "Thoughtfully curated personal milestones, family receptions, and intimate social gatherings crafted with refined hospitality.",
       editorialLead:
         "Balanced spatial styling, warm guest flow, and coordinated vendor scheduling so hosts remain fully present with their guests.",
-      image: "/images/service-private.jpg",
+      image: "/images/portfolio-garden.jpg",
       imageAlt:
-        "Evening private reception pavilion with warm ivory drapery, botanical floral installations, and amber lighting",
+        "South Indian private evening courtyard reception with carved stone Chettinad pillars, ivory canopy drapes, glowing kuthuvilakku oil lamps, and tropical greenery",
       deliverables: [
         "[Placeholder] Milestone Receptions & Family Gatherings",
         "[Placeholder] Spatial Styling & Floral Direction",
@@ -266,45 +266,45 @@ export const SITE_CONFIG = {
     items: [
       {
         id: "demo-leadership-summit",
-        title: "Executive Leadership Forum",
+        title: "Executive Leadership Gala",
         category: "Corporate Events",
         isDemoContent: true,
         location: "Salem Region (Demo Concept)",
         formatLabel: "Demo Case Study • 01",
         aspect: "wide",
-        image: "/images/portfolio-summit.jpg",
+        image: "/images/hero-gala.jpg",
         imageAlt:
-          "Demo concept photography of an executive corporate leadership summit hall with timber ceiling and warm stage illumination",
+          "Demo concept photography of a contemporary South Indian corporate gala hall with granite pillars, teakwood ceiling, brass uruli accents, and warm stage illumination",
         shortDescription:
-          "Illustrative corporate summit layout combining acoustic clarity, executive networking zones, and warm architectural lighting.",
+          "Illustrative corporate gala layout combining South Indian architectural warmth, disciplined table geometry, and champagne stage lighting.",
         productionNotes: [
           "Demo Concept — Replace with confirmed client photograph",
-          "Focus: Keynote sightlines, executive lounge transition, subtle brand illumination",
+          "Focus: Keynote sightlines, brass & floral table styling, subtle stage illumination",
           "Estimated format: Corporate leadership & stakeholder gathering",
         ],
       },
       {
         id: "demo-awards-gala",
-        title: "Annual Recognition Gala",
-        category: "Corporate Events",
+        title: "Heritage Brass & Jasmine Table Study",
+        category: "Private Celebrations",
         isDemoContent: true,
         location: "Tamil Nadu (Demo Concept)",
         formatLabel: "Demo Case Study • 02",
         aspect: "portrait",
-        image: "/images/portfolio-awards.jpg",
+        image: "/images/about-studio.jpg",
         imageAlt:
-          "Demo concept photography of a formal awards gala table with amber lamps, crystal glassware, and dark velvet drapery",
+          "Demo concept photography of a South Indian luxury dining table with a hammered brass uruli, white lotus buds, mogra jasmine garlands, and warm golden light",
         shortDescription:
-          "Illustrative formal dining and recognition night emphasizing moody contrast, warm table lighting, and disciplined service pacing.",
+          "Illustrative South Indian dining and hospitality styling pairing hammered brass uruli florals with dark stoneware and raw ivory linen.",
         productionNotes: [
           "Demo Concept — Replace with confirmed client photograph",
-          "Focus: Table ergonomics, ambient amber lighting, stage cue synchronization",
-          "Estimated format: Annual corporate recognition & gala dinner",
+          "Focus: Tactile linen & brass curation, local mogra jasmine & lotus florals",
+          "Estimated format: VIP executive dining or milestone hospitality",
         ],
       },
       {
         id: "demo-courtyard-reception",
-        title: "Twilight Courtyard Reception",
+        title: "Chettinad Courtyard Evening",
         category: "Private Celebrations",
         isDemoContent: true,
         location: "Salem Region (Demo Concept)",
@@ -312,9 +312,9 @@ export const SITE_CONFIG = {
         aspect: "landscape",
         image: "/images/portfolio-garden.jpg",
         imageAlt:
-          "Demo concept photography of an evening outdoor courtyard reception with ivory canopies, brass lanterns, and greenery",
+          "Demo concept photography of a South Indian dusk courtyard celebration with granite pillars, ivory canopy drapes, brass kuthuvilakku lamps, and greenery",
         shortDescription:
-          "Illustrative open-air evening gathering blending ivory architectural canopies, warm brass lantern pathways, and botanical balance.",
+          "Illustrative open-air South Indian gathering blending granite courtyard architecture, ivory drapes, kuthuvilakku lamps, and botanical balance.",
         productionNotes: [
           "Demo Concept — Replace with confirmed client photograph",
           "Focus: Dusk lighting transition, weather-conscious canopy framing, guest flow",
@@ -342,21 +342,21 @@ export const SITE_CONFIG = {
       },
       {
         id: "demo-pavilion-celebration",
-        title: "Botanical Evening Pavilion",
-        category: "Private Celebrations",
+        title: "Executive Round-Table Reception",
+        category: "Corporate Events",
         isDemoContent: true,
         location: "Salem Region (Demo Concept)",
         formatLabel: "Demo Case Study • 05",
         aspect: "portrait",
-        image: "/images/service-private.jpg",
+        image: "/images/corporate-feature.jpg",
         imageAlt:
-          "Demo concept photography of a draped ivory pavilion with sculptural orchid florals and candlelit tables",
+          "Demo concept photography of an executive corporate hospitality reception with warm limestone walls, dark bronze pillars, and linen round tables",
         shortDescription:
-          "Illustrative intimate dining pavilion pairing pleated ivory fabrics with sculptural botanical arrangements and warm candlelight.",
+          "Illustrative executive dinner and stakeholder reception balancing acoustic privacy, warm limestone architecture, and disciplined table service.",
         productionNotes: [
           "Demo Concept — Replace with confirmed client photograph",
           "Focus: Proportionate table spacing, acoustic warmth, floral composition",
-          "Estimated format: Intimate celebration & bespoke dinner hosting",
+          "Estimated format: Corporate stakeholder dining & executive hosting",
         ],
       },
       {
